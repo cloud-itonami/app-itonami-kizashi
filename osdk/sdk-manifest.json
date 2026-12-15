@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kizashi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKizashi",
+  "ontologySha256": "2089766d03de057897829cd7eb76b53a378dba22cdfc173197cc74e0e2e85815",
+  "ontologyMetadataSha256": "ff4481766a3cc384838fae088117dfc026334fe0bce8c32a1f9e00221d038c7f",
+  "sdkTreeSha256": "41019182645ece0c9e32dfe0c9c01631df7e46970a78d80afa69a33f69a6e921",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "26205d85b05aacc1dcd9681b342dc7617bbbefdfbb88ae7125d6236eddcca929"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b0b4802a0228ddef24c1290cab1f06383972bccea2a4678a03353b3479fdea8e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3ddd07f732391b31cd19af5317129b05125528841867539d8665771dc1a1535c"
+    },
+    {
+      "path": "sdk/ontology/actions/emitModalityObservation.ts",
+      "sha256": "0347f65466cb718739a4800ab4fcf28799f22b792922c3473fda5485724211b0"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateTriageReferral.ts",
+      "sha256": "fdf6ee5adad13f4277a7e73c3d99ea27baf1e34e5a07ecb165c955d61fae48ae"
+    },
+    {
+      "path": "sdk/ontology/actions/fuseAttributionReport.ts",
+      "sha256": "7e1cd215d4c0ffd3d9c5d033504246e71b69f992ed9da0d6f616058c983bcdb8"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateScanSession.ts",
+      "sha256": "d4a86179ffedde81da00fc7d88539d417afbe09967893c4531a0cca8cbbbc6e8"
+    },
+    {
+      "path": "sdk/ontology/actions/registerModalityCapability.ts",
+      "sha256": "99a3d8129963c1401b1e7947f2d4efbd6c343cef45fe80bb8e303cea5743081c"
+    },
+    {
+      "path": "sdk/ontology/actions/updateWellbecomingTrajectory.ts",
+      "sha256": "9f68db036c65c71225e616d3aace6dfc339f1714f916d2f59d924693466ec9cc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ec719be6c342b6c427bbbc2933922355a14c5d537fd9429d93b903e3c5bfa4f4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "89da11ee278bf4c0be430b38de6c348e04cb0ffa0edf41d6de193e77882fc520"
+    },
+    {
+      "path": "sdk/ontology/objects/AttributionReport.ts",
+      "sha256": "120e31d4a9007cd53588acec1cff05762b5064178d71d0666c023461cc4ff2e7"
+    },
+    {
+      "path": "sdk/ontology/objects/ModalityCapability.ts",
+      "sha256": "1edd4a3771e84ea4f08a634b3ce2575d2d5392d9f7f41ab3a5a9dc5861d4307a"
+    },
+    {
+      "path": "sdk/ontology/objects/ModalityObservation.ts",
+      "sha256": "da372370b8b76e51a52f36d0305828c25d8872c8aa1b44fc8d95de94053e81fb"
+    },
+    {
+      "path": "sdk/ontology/objects/ScanSession.ts",
+      "sha256": "bfc93bb8e861ddf2559b6c1f860d6eeea9dfdf0a2b4848bcfea47abb08fcbac7"
+    },
+    {
+      "path": "sdk/ontology/objects/TriageReferral.ts",
+      "sha256": "7b79f79f01910e7f25d394dc84bd4bc13467d73a362e1183e4fe3362abe9626d"
+    },
+    {
+      "path": "sdk/ontology/objects/WellbecomingTrajectory.ts",
+      "sha256": "5b7e200ee966e9db9cb711c02d2d931ec83d29280c9b1db3246b8075153b3c12"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
