@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kizashi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kizashisignsensing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kizashi")
+  (:iri-base "https://itonami.cloud/ns/kizashi-sign-sensing#")
+
+  (class :kizashi-sign-sensing/ScanSession
+    (:extends [:kotoba/Resource])
+    (:implements [:kizashi-sign-sensing/DomainGovernedArtifact])
+    (:primary-key :kizashi-sign-sensing/entityId)
+    (:required [:kizashi-sign-sensing/entityId :kizashi-sign-sensing/sessionTimestamp :kizashi-sign-sensing/subjectAlias :kizashi-sign-sensing/consentGranted :kizashi-sign-sensing/hardwareVerified :kizashi-sign-sensing/sessionStatus])
+    (:invariant "A ScanSession must have consentGranted=true AND hardwareVerified=true before status transitions beyond 'initiated'")
+    (:meaning "Enforces consent and hardware verification gates before any scan session can commence"))
+
+  (class :kizashi-sign-sensing/ModalityObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:kizashi-sign-sensing/DomainGovernedArtifact])
+    (:primary-key :kizashi-sign-sensing/entityId)
+    (:required [:kizashi-sign-sensing/entityId :kizashi-sign-sensing/modalityId :kizashi-sign-sensing/signCategory :kizashi-sign-sensing/confidenceScore :kizashi-sign-sensing/observationTimestamp :kizashi-sign-sensing/encryptedPayload])
+    (:invariant "AttributionReport.isNonDiagnostic must always be true; no ActionType may produce a diagnosis")
+    (:meaning "Guarantees that no kizashi artifact crosses into diagnostic, prescriptive, or treatment territory"))
+
+  (class :kizashi-sign-sensing/AttributionReport
+    (:extends [:kotoba/Resource])
+    (:implements [:kizashi-sign-sensing/DomainGovernedArtifact])
+    (:primary-key :kizashi-sign-sensing/entityId)
+    (:required [:kizashi-sign-sensing/entityId :kizashi-sign-sensing/reportTimestamp :kizashi-sign-sensing/fusionConfidence :kizashi-sign-sensing/attributionSummary :kizashi-sign-sensing/isNonDiagnostic :kizashi-sign-sensing/trajectoryId])
+    (:invariant "ModalityObservation.modalityId must reference a ModalityCapability with hardwareVerified=true")
+    (:meaning "Ensures only hardware-verified modalities can emit observations into the substrate"))
+
+  (class :kizashi-sign-sensing/TriageReferral
+    (:extends [:kotoba/Resource])
+    (:implements [:kizashi-sign-sensing/DomainGovernedArtifact])
+    (:primary-key :kizashi-sign-sensing/entityId)
+    (:required [:kizashi-sign-sensing/entityId :kizashi-sign-sensing/referralTimestamp :kizashi-sign-sensing/referralUrgency :kizashi-sign-sensing/referralReason :kizashi-sign-sensing/clinicianOversightRequired :kizashi-sign-sensing/referralStatus])
+    (:invariant "TriageReferral.clinicianOversightRequired must be true for any referral with urgency 'urgent'")
+    (:meaning "Routes sign-sensing escalations to licensed-clinician oversight without clinical adjudication"))
+
+  (class :kizashi-sign-sensing/WellbecomingTrajectory
+    (:extends [:kotoba/Resource])
+    (:implements [:kizashi-sign-sensing/DomainGovernedArtifact])
+    (:primary-key :kizashi-sign-sensing/entityId)
+    (:required [:kizashi-sign-sensing/entityId :kizashi-sign-sensing/trajectoryTimestamp :kizashi-sign-sensing/trajectoryPhase :kizashi-sign-sensing/observationCount :kizashi-sign-sensing/wellbecomingIndex :kizashi-sign-sensing/isSelfReferenced])
+    (:invariant "WellbecomingTrajectory.isSelfReferenced must always be true; trajectory updates must be grounded in prior observations")
+    (:meaning "Maintains the self-referenced nature of wellbecoming trajectories per kizashi design principles"))
+
+  (class :kizashi-sign-sensing/ModalityCapability
+    (:extends [:kotoba/Resource])
+    (:implements [:kizashi-sign-sensing/DomainGovernedArtifact])
+    (:primary-key :kizashi-sign-sensing/entityId)
+    (:required [:kizashi-sign-sensing/entityId :kizashi-sign-sensing/modalityName :kizashi-sign-sensing/hardwareVerified :kizashi-sign-sensing/governanceTier :kizashi-sign-sensing/isLiveEnabled :kizashi-sign-sensing/registrationTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered sensing modality with its hardware verification status, governance gates, and capability boundaries within the kizashi substrate."))
+
+  (relation :kizashi-sign-sensing/scanSessionObservations
+    (:from :kizashi-sign-sensing/ScanSession)
+    (:to :kizashi-sign-sensing/ModalityObservation)
+    (:foreign-key :kizashi-sign-sensing/entityId))
+
+  (relation :kizashi-sign-sensing/observationAttribution
+    (:from :kizashi-sign-sensing/ModalityObservation)
+    (:to :kizashi-sign-sensing/AttributionReport)
+    (:foreign-key :kizashi-sign-sensing/entityId))
+
+  (relation :kizashi-sign-sensing/attributionTriage
+    (:from :kizashi-sign-sensing/AttributionReport)
+    (:to :kizashi-sign-sensing/TriageReferral)
+    (:foreign-key :kizashi-sign-sensing/entityId))
+
+  (relation :kizashi-sign-sensing/attributionTrajectory
+    (:from :kizashi-sign-sensing/AttributionReport)
+    (:to :kizashi-sign-sensing/WellbecomingTrajectory)
+    (:foreign-key :kizashi-sign-sensing/entityId))
+
+  (relation :kizashi-sign-sensing/modalityObservationSource
+    (:from :kizashi-sign-sensing/ModalityCapability)
+    (:to :kizashi-sign-sensing/ModalityObservation)
+    (:foreign-key :kizashi-sign-sensing/entityId))
+
+  (action :kizashi-sign-sensing/initiate-scan-session
+    (:target :kizashi-sign-sensing/ScanSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'."))
+
+  (action :kizashi-sign-sensing/emit-modality-observation
+    (:target :kizashi-sign-sensing/ModalityObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session."))
+
+  (action :kizashi-sign-sensing/fuse-attribution-report
+    (:target :kizashi-sign-sensing/AttributionReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty."))
+
+  (action :kizashi-sign-sensing/escalate-triage-referral
+    (:target :kizashi-sign-sensing/TriageReferral)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight."))
+
+  (action :kizashi-sign-sensing/update-wellbecoming-trajectory
+    (:target :kizashi-sign-sensing/WellbecomingTrajectory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs."))
+
+  (action :kizashi-sign-sensing/register-modality-capability
+    (:target :kizashi-sign-sensing/ModalityCapability)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate."))
+
+)
