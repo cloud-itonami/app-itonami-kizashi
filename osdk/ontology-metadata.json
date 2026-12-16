@@ -2,7 +2,7 @@
   "actionTypes": {
     "emit-modality-observation": {
       "apiName": "emit-modality-observation",
-      "description": "Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session.",
+      "description": "Records an encrypted observation from an active modality during a scan session.",
       "displayName": "Emit Modality Observation",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,21 +118,48 @@
             }
           }
         },
-        "modalityId": {
+        "isAnomalous": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAnomalous",
+          "required": false,
+          "typeClasses": []
+        },
+        "modalityType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModalityId",
+          "displayName": "ModalityType",
           "required": true,
           "typeClasses": []
         },
-        "observationTimestamp": {
+        "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservationTimestamp",
+          "displayName": "ObservedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -143,6 +170,15 @@
           "description": "",
           "displayName": "SignCategory",
           "required": true,
+          "typeClasses": []
+        },
+        "signalAmplitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SignalAmplitude",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "escalate-triage-referral": {
       "apiName": "escalate-triage-referral",
-      "description": "Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight.",
+      "description": "Issues a non-diagnostic triage referral to the mitate diagnostic layer when early signs warrant attention.",
       "displayName": "Escalate Triage Referral",
       "operations": [
         {
@@ -178,12 +214,30 @@
         }
       ],
       "parameters": {
-        "clinicianOversightRequired": {
+        "acknowledgedByMitate": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ClinicianOversightRequired",
+          "displayName": "AcknowledgedByMitate",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "councilOversightRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CouncilOversightRequired",
           "required": false,
           "typeClasses": []
         },
@@ -276,30 +330,21 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "referralReason": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ReferralReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "referralStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReferralStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "referralTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReferralTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -310,6 +355,24 @@
           "description": "",
           "displayName": "ReferralUrgency",
           "required": true,
+          "typeClasses": []
+        },
+        "referredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReferredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +399,7 @@
     },
     "fuse-attribution-report": {
       "apiName": "fuse-attribution-report",
-      "description": "Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty.",
+      "description": "Synthesizes multiple modality observations into a probabilistic non-diagnostic attribution report.",
       "displayName": "Fuse Attribution Report",
       "operations": [
         {
@@ -345,13 +408,13 @@
         }
       ],
       "parameters": {
-        "attributionSummary": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttributionSummary",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -408,12 +471,21 @@
             }
           }
         },
-        "fusionConfidence": {
+        "fusionModelVersion": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "FusionConfidence",
+          "displayName": "FusionModelVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "generatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedAt",
           "required": true,
           "typeClasses": []
         },
@@ -452,30 +524,48 @@
             }
           }
         },
-        "isNonDiagnostic": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsNonDiagnostic",
-          "required": false,
-          "typeClasses": []
-        },
-        "reportTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReportTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "trajectoryId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TrajectoryId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "overallConfidence": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OverallConfidence",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresTriage": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresTriage",
+          "required": false,
+          "typeClasses": []
+        },
+        "signSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignSummary",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +593,7 @@
     },
     "initiate-scan-session": {
       "apiName": "initiate-scan-session",
-      "description": "Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'.",
+      "description": "Creates a new scan session after verifying subject consent and hardware integrity.",
       "displayName": "Initiate Scan Session",
       "operations": [
         {
@@ -512,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "consentGranted": {
           "dataType": {
             "type": "boolean"
@@ -575,6 +674,15 @@
             }
           }
         },
+        "fusionConfidence": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FusionConfidence",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -619,30 +727,48 @@
           "required": false,
           "typeClasses": []
         },
-        "sessionStatus": {
+        "modalityCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ModalityCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sessionTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionEnd": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SessionTimestamp",
+          "displayName": "SessionEnd",
           "required": true,
           "typeClasses": []
         },
-        "subjectAlias": {
+        "sessionStart": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubjectAlias",
+          "displayName": "SessionStart",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +796,7 @@
     },
     "register-modality-capability": {
       "apiName": "register-modality-capability",
-      "description": "Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate.",
+      "description": "Registers a new hardware modality capability after passing certification and boundary compliance checks.",
       "displayName": "Register Modality Capability",
       "operations": [
         {
@@ -679,6 +805,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capabilityName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapabilityName",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -686,6 +830,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deviceBoundaryCompliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DeviceBoundaryCompliant",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -768,48 +921,48 @@
             }
           }
         },
-        "governanceTier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceTier",
-          "required": true,
-          "typeClasses": []
-        },
-        "hardwareVerified": {
+        "hardwareCertified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HardwareVerified",
+          "displayName": "HardwareCertified",
           "required": true,
           "typeClasses": []
         },
-        "isLiveEnabled": {
+        "licensedOversightActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLiveEnabled",
+          "displayName": "LicensedOversightActive",
           "required": false,
           "typeClasses": []
         },
-        "modalityName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModalityName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "registrationTimestamp": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegistrationTimestamp",
+          "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -837,7 +990,7 @@
     },
     "update-wellbecoming-trajectory": {
       "apiName": "update-wellbecoming-trajectory",
-      "description": "Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs.",
+      "description": "Updates a subject's longitudinal wellbecoming trajectory with results from a completed scan session.",
       "displayName": "Update Wellbecoming Trajectory",
       "operations": [
         {
@@ -846,6 +999,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -935,39 +1097,75 @@
             }
           }
         },
-        "isSelfReferenced": {
+        "isStable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSelfReferenced",
+          "displayName": "IsStable",
           "required": false,
           "typeClasses": []
         },
-        "observationCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ObservationCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "trajectoryPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TrajectoryPhase",
-          "required": true,
-          "typeClasses": []
-        },
-        "trajectoryTimestamp": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "TrajectoryTimestamp",
+          "displayName": "LastUpdated",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SessionCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "subjectAlias": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubjectAlias",
+          "required": true,
+          "typeClasses": []
+        },
+        "trajectoryScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TrajectoryScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "trajectoryStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TrajectoryStart",
           "required": true,
           "typeClasses": []
         },
@@ -988,15 +1186,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wellbecomingIndex": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WellbecomingIndex",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.update-wellbecoming-trajectory",
@@ -1005,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kizashi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AttributionReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,11 +1305,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "observation",
-          "cardinality": "ONE",
-          "displayName": "observation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModalityObservation.observation-attribution.AttributionReport",
+          "apiName": "sourceObservations",
+          "cardinality": "MANY",
+          "displayName": "sourceObservations",
+          "linkTypeRid": "ri.AttributionReport.attribution-source-observations.ModalityObservation",
           "objectTypeApiName": "ModalityObservation",
           "status": "ACTIVE"
         },
@@ -1136,16 +1316,8 @@
           "apiName": "triageReferrals",
           "cardinality": "MANY",
           "displayName": "triageReferrals",
-          "linkTypeRid": "ri.AttributionReport.attribution-triage.TriageReferral",
+          "linkTypeRid": "ri.AttributionReport.attribution-triage-referral.TriageReferral",
           "objectTypeApiName": "TriageReferral",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "trajectories",
-          "cardinality": "MANY",
-          "displayName": "trajectories",
-          "linkTypeRid": "ri.AttributionReport.attribution-trajectory.WellbecomingTrajectory",
-          "objectTypeApiName": "WellbecomingTrajectory",
           "status": "ACTIVE"
         }
       ],
@@ -1153,7 +1325,7 @@
         "aliases": [],
         "apiName": "AttributionReport",
         "datasources": [],
-        "description": "A fused, probabilistic non-diagnostic cause-contribution attribution report synthesizing multiple modality observations into a self-referenced wellbecoming trajectory.",
+        "description": "A fused, probabilistic attribution report synthesizing multiple modality observations into a non-diagnostic early-sign awareness summary.",
         "displayName": "Attribution Report",
         "icon": {
           "color": "#2D72D2",
@@ -1163,12 +1335,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attributionSummary": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttributionSummary",
-            "rid": "ri.AttributionReport.attributionSummary",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttributionReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1223,12 +1395,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fusionConfidence": {
+          "fusionModelVersion": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "FusionConfidence",
-            "rid": "ri.AttributionReport.fusionConfidence",
+            "displayName": "FusionModelVersion",
+            "rid": "ri.AttributionReport.fusionModelVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "generatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedAt",
+            "rid": "ri.AttributionReport.generatedAt",
             "status": {
               "type": "active"
             },
@@ -1247,36 +1431,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNonDiagnostic": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsNonDiagnostic",
-            "rid": "ri.AttributionReport.isNonDiagnostic",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reportTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReportTimestamp",
-            "rid": "ri.AttributionReport.reportTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trajectoryId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrajectoryId",
-            "rid": "ri.AttributionReport.trajectoryId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttributionReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "overallConfidence": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OverallConfidence",
+            "rid": "ri.AttributionReport.overallConfidence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttributionReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresTriage": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresTriage",
+            "rid": "ri.AttributionReport.requiresTriage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignSummary",
+            "rid": "ri.AttributionReport.signSummary",
             "status": {
               "type": "active"
             },
@@ -1317,7 +1525,7 @@
     "ModalityCapability": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1326,11 +1534,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "observations",
+          "apiName": "coveredSessions",
           "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.ModalityCapability.modality-observation-source.ModalityObservation",
-          "objectTypeApiName": "ModalityObservation",
+          "displayName": "coveredSessions",
+          "linkTypeRid": "ri.ModalityCapability.modality-capability-session-coverage.ScanSession",
+          "objectTypeApiName": "ScanSession",
           "status": "ACTIVE"
         }
       ],
@@ -1338,7 +1546,7 @@
         "aliases": [],
         "apiName": "ModalityCapability",
         "datasources": [],
-        "description": "A registered sensing modality with its hardware verification status, governance gates, and capability boundaries within the kizashi substrate.",
+        "description": "A registered hardware modality capability gated by verified hardware, medical-device boundaries, and licensed oversight.",
         "displayName": "Modality Capability",
         "icon": {
           "color": "#2D72D2",
@@ -1348,12 +1556,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ModalityCapability.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilityName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapabilityName",
+            "rid": "ri.ModalityCapability.capabilityName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ModalityCapability.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deviceBoundaryCompliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DeviceBoundaryCompliant",
+            "rid": "ri.ModalityCapability.deviceBoundaryCompliant",
             "status": {
               "type": "active"
             },
@@ -1408,60 +1652,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceTier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceTier",
-            "rid": "ri.ModalityCapability.governanceTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hardwareVerified": {
+          "hardwareCertified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HardwareVerified",
-            "rid": "ri.ModalityCapability.hardwareVerified",
+            "displayName": "HardwareCertified",
+            "rid": "ri.ModalityCapability.hardwareCertified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLiveEnabled": {
+          "licensedOversightActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLiveEnabled",
-            "rid": "ri.ModalityCapability.isLiveEnabled",
+            "displayName": "LicensedOversightActive",
+            "rid": "ri.ModalityCapability.licensedOversightActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modalityName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModalityName",
-            "rid": "ri.ModalityCapability.modalityName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ModalityCapability.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationTimestamp": {
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegistrationTimestamp",
-            "rid": "ri.ModalityCapability.registrationTimestamp",
+            "displayName": "RegisteredAt",
+            "rid": "ri.ModalityCapability.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ModalityCapability.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1502,7 +1746,7 @@
     "ModalityObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1520,20 +1764,12 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "attributionReports",
-          "cardinality": "MANY",
-          "displayName": "attributionReports",
-          "linkTypeRid": "ri.ModalityObservation.observation-attribution.AttributionReport",
-          "objectTypeApiName": "AttributionReport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "modalityCapability",
+          "apiName": "attributionReport",
           "cardinality": "ONE",
-          "displayName": "modalityCapability",
+          "displayName": "attributionReport",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModalityCapability.modality-observation-source.ModalityObservation",
-          "objectTypeApiName": "ModalityCapability",
+          "linkTypeRid": "ri.AttributionReport.attribution-source-observations.ModalityObservation",
+          "objectTypeApiName": "AttributionReport",
           "status": "ACTIVE"
         }
       ],
@@ -1541,7 +1777,7 @@
         "aliases": [],
         "apiName": "ModalityObservation",
         "datasources": [],
-        "description": "A single encrypted, non-diagnostic observation emitted by one modality during a scan session, representing a sign (兆候) of physical burden.",
+        "description": "A single encrypted observation emitted by one modality during a scan session, representing a non-diagnostic sign of physical burden.",
         "displayName": "Modality Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1551,12 +1787,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ModalityObservation.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ModalityObservation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1635,24 +1871,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modalityId": {
+          "isAnomalous": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ModalityId",
-            "rid": "ri.ModalityObservation.modalityId",
+            "displayName": "IsAnomalous",
+            "rid": "ri.ModalityObservation.isAnomalous",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationTimestamp": {
+          "modalityType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ModalityType",
+            "rid": "ri.ModalityObservation.modalityType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObservationTimestamp",
-            "rid": "ri.ModalityObservation.observationTimestamp",
+            "displayName": "ObservedAt",
+            "rid": "ri.ModalityObservation.observedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ModalityObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ModalityObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1665,6 +1937,18 @@
             },
             "displayName": "SignCategory",
             "rid": "ri.ModalityObservation.signCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalAmplitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SignalAmplitude",
+            "rid": "ri.ModalityObservation.signalAmplitude",
             "status": {
               "type": "active"
             },
@@ -1705,7 +1989,7 @@
     "ScanSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1720,13 +2004,49 @@
           "linkTypeRid": "ri.ScanSession.scan-session-observations.ModalityObservation",
           "objectTypeApiName": "ModalityObservation",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "wellbecomingTrajectory",
+          "cardinality": "ONE",
+          "displayName": "wellbecomingTrajectory",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WellbecomingTrajectory.wellbecoming-session-history.ScanSession",
+          "objectTypeApiName": "WellbecomingTrajectory",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "modalityCapability",
+          "cardinality": "ONE",
+          "displayName": "modalityCapability",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ModalityCapability.modality-capability-session-coverage.ScanSession",
+          "objectTypeApiName": "ModalityCapability",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kizashi-sign-sensing-to-repository-anchor.ScanSession",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kizashi-sign-sensing-to-canonical-parent.ScanSession",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ScanSession",
         "datasources": [],
-        "description": "A single non-invasive multimodal capture session performed by a subject stepping into the kizashi sensing pod, gated by verified hardware and consent.",
+        "description": "A consented, encrypted multimodal capture session initiated by a subject stepping into the kizashi sensing pod.",
         "displayName": "Scan Session",
         "icon": {
           "color": "#2D72D2",
@@ -1736,6 +2056,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ScanSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "consentGranted": {
             "dataType": {
               "type": "boolean"
@@ -1796,6 +2128,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fusionConfidence": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FusionConfidence",
+            "rid": "ri.ScanSession.fusionConfidence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1820,36 +2164,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionStatus": {
+          "modalityCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "SessionStatus",
-            "rid": "ri.ScanSession.sessionStatus",
+            "displayName": "ModalityCount",
+            "rid": "ri.ScanSession.modalityCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionTimestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ScanSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ScanSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionEnd": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SessionTimestamp",
-            "rid": "ri.ScanSession.sessionTimestamp",
+            "displayName": "SessionEnd",
+            "rid": "ri.ScanSession.sessionEnd",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectAlias": {
+          "sessionStart": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "SubjectAlias",
-            "rid": "ri.ScanSession.subjectAlias",
+            "displayName": "SessionStart",
+            "rid": "ri.ScanSession.sessionStart",
             "status": {
               "type": "active"
             },
@@ -1890,7 +2258,7 @@
     "TriageReferral": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1903,7 +2271,7 @@
           "cardinality": "ONE",
           "displayName": "attributionReport",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AttributionReport.attribution-triage.TriageReferral",
+          "linkTypeRid": "ri.AttributionReport.attribution-triage-referral.TriageReferral",
           "objectTypeApiName": "AttributionReport",
           "status": "ACTIVE"
         }
@@ -1912,7 +2280,7 @@
         "aliases": [],
         "apiName": "TriageReferral",
         "datasources": [],
-        "description": "A non-diagnostic triage suggestion emitted when sign-sensing observations exceed thresholds, routing to a licensed clinician for further evaluation.",
+        "description": "A non-diagnostic referral from kizashi to mitate (the diagnostic layer) when early signs warrant clinical attention.",
         "displayName": "Triage Referral",
         "icon": {
           "color": "#2D72D2",
@@ -1922,12 +2290,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "clinicianOversightRequired": {
+          "acknowledgedByMitate": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ClinicianOversightRequired",
-            "rid": "ri.TriageReferral.clinicianOversightRequired",
+            "displayName": "AcknowledgedByMitate",
+            "rid": "ri.TriageReferral.acknowledgedByMitate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TriageReferral.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "councilOversightRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CouncilOversightRequired",
+            "rid": "ri.TriageReferral.councilOversightRequired",
             "status": {
               "type": "active"
             },
@@ -1994,6 +2386,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TriageReferral.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "referralReason": {
             "dataType": {
               "type": "string"
@@ -2006,36 +2410,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referralStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReferralStatus",
-            "rid": "ri.TriageReferral.referralStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "referralTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReferralTimestamp",
-            "rid": "ri.TriageReferral.referralTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "referralUrgency": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ReferralUrgency",
             "rid": "ri.TriageReferral.referralUrgency",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "referredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReferredAt",
+            "rid": "ri.TriageReferral.referredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TriageReferral.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2076,7 +2480,7 @@
     "WellbecomingTrajectory": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2085,12 +2489,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "attributionReport",
-          "cardinality": "ONE",
-          "displayName": "attributionReport",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AttributionReport.attribution-trajectory.WellbecomingTrajectory",
-          "objectTypeApiName": "AttributionReport",
+          "apiName": "sessionHistory",
+          "cardinality": "MANY",
+          "displayName": "sessionHistory",
+          "linkTypeRid": "ri.WellbecomingTrajectory.wellbecoming-session-history.ScanSession",
+          "objectTypeApiName": "ScanSession",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2501,7 @@
         "aliases": [],
         "apiName": "WellbecomingTrajectory",
         "datasources": [],
-        "description": "A self-referenced longitudinal trajectory tracking a subject's wellbecoming over time, grounded in accumulated sign-sensing observations and attributions.",
+        "description": "A self-referenced longitudinal trajectory tracking a subject's wellbecoming over time, updated by successive scan sessions.",
         "displayName": "Wellbecoming Trajectory",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2511,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellbecomingTrajectory.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2168,48 +2583,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSelfReferenced": {
+          "isStable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSelfReferenced",
-            "rid": "ri.WellbecomingTrajectory.isSelfReferenced",
+            "displayName": "IsStable",
+            "rid": "ri.WellbecomingTrajectory.isStable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ObservationCount",
-            "rid": "ri.WellbecomingTrajectory.observationCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trajectoryPhase": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TrajectoryPhase",
-            "rid": "ri.WellbecomingTrajectory.trajectoryPhase",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trajectoryTimestamp": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "TrajectoryTimestamp",
-            "rid": "ri.WellbecomingTrajectory.trajectoryTimestamp",
+            "displayName": "LastUpdated",
+            "rid": "ri.WellbecomingTrajectory.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellbecomingTrajectory.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellbecomingTrajectory.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SessionCount",
+            "rid": "ri.WellbecomingTrajectory.sessionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subjectAlias": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubjectAlias",
+            "rid": "ri.WellbecomingTrajectory.subjectAlias",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trajectoryScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TrajectoryScore",
+            "rid": "ri.WellbecomingTrajectory.trajectoryScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trajectoryStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TrajectoryStart",
+            "rid": "ri.WellbecomingTrajectory.trajectoryStart",
             "status": {
               "type": "active"
             },
@@ -2239,18 +2702,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wellbecomingIndex": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "WellbecomingIndex",
-            "rid": "ri.WellbecomingTrajectory.wellbecomingIndex",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WellbecomingTrajectory",
@@ -2258,54 +2709,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kizashiSignSensingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kizashiSignSensingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kizashi-sign-sensing-to-repository-anchor.ScanSession",
+          "objectTypeApiName": "ScanSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kizashiSignSensingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kizashiSignSensingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kizashi-sign-sensing-to-canonical-parent.ScanSession",
+          "objectTypeApiName": "ScanSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKizashi",
-    "description": "Non-invasive multimodal body-scan substrate ontology capturing sign-sensing observations, modality capabilities, attribution reports, triage referrals, and wellbecoming trajectories within the Tamaki",
+    "description": "Non-invasive multimodal body-scan substrate ontology governing consented sign capture, AI fusion, and non-diagnostic triage referral within the Tamaki artificial organism.",
     "displayName": "Kizashi Sign-Sensing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kizashi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

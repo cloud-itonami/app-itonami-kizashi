@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace escalateTriageReferral {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    clinicianOversightRequired: {
-      displayName: 'ClinicianOversightRequired';
+    acknowledgedByMitate: {
+      displayName: 'AcknowledgedByMitate';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    councilOversightRequired: {
+      displayName: 'CouncilOversightRequired';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -47,28 +59,34 @@ export namespace escalateTriageReferral {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     referralReason: {
       displayName: 'ReferralReason';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    referralStatus: {
-      displayName: 'ReferralStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    referralTimestamp: {
-      displayName: 'ReferralTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     referralUrgency: {
       displayName: 'ReferralUrgency';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    referredAt: {
+      displayName: 'ReferredAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,14 @@ export namespace escalateTriageReferral {
   };
 
   /**
-   * Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight.
+   * Issues a non-diagnostic triage referral to the mitate diagnostic layer when early signs warrant attention.
    */
   export interface Params {
-    readonly clinicianOversightRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly acknowledgedByMitate?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly councilOversightRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,15 @@ export namespace escalateTriageReferral {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly referralReason: ActionParam.PrimitiveType<'string'>;
 
-    readonly referralStatus?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly referralTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly referralUrgency: ActionParam.PrimitiveType<'string'>;
+
+    readonly referredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace escalateTriageReferral {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight.
+     * Issues a non-diagnostic triage referral to the mitate diagnostic layer when early signs warrant attention.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: escalateTriageReferral.Params,
@@ -132,29 +156,32 @@ export namespace escalateTriageReferral {
 }
 
 /**
- * Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight.
+ * Issues a non-diagnostic triage referral to the mitate diagnostic layer when early signs warrant attention.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [clinicianOversightRequired]
+ * @param {ActionParam.PrimitiveType<"boolean">} [acknowledgedByMitate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [councilOversightRequired]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} referralReason
- * @param {ActionParam.PrimitiveType<"string">} [referralStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} referralTimestamp
  * @param {ActionParam.PrimitiveType<"string">} referralUrgency
+ * @param {ActionParam.PrimitiveType<"timestamp">} referredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface escalateTriageReferral extends ActionDefinition<escalateTriageReferral.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'escalateTriageReferral';
-    description: 'Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight.';
+    description: 'Issues a non-diagnostic triage referral to the mitate diagnostic layer when early signs warrant attention.';
     displayName: 'Escalate Triage Referral';
     modifiedEntities: {
       TriageReferral: {

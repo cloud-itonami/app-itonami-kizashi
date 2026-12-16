@@ -2,6 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ModalityObservation } from './ModalityObservation.js';
+import type { WellbecomingTrajectory } from './WellbecomingTrajectory.js';
+import type { ModalityCapability } from './ModalityCapability.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +21,38 @@ import type {
 
 export namespace ScanSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'consentGranted'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fusionConfidence'
     | 'governanceStatus'
     | 'hardwareVerified'
-    | 'sessionStatus'
-    | 'sessionTimestamp'
-    | 'subjectAlias'
+    | 'modalityCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionEnd'
+    | 'sessionStart'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly modalityCapability: $SingleLinkAccessor<ModalityCapability>;
     readonly observations: ModalityObservation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly wellbecomingTrajectory: $SingleLinkAccessor<WellbecomingTrajectory>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +86,12 @@ export namespace ScanSession {
     /**
      *   property status: active
      *
+     *   display name: 'FusionConfidence'
+     */
+    readonly fusionConfidence: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -80,21 +104,33 @@ export namespace ScanSession {
     /**
      *   property status: active
      *
-     *   display name: 'SessionStatus'
+     *   display name: 'ModalityCount'
      */
-    readonly sessionStatus: $PropType['string'] | undefined;
+    readonly modalityCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectAlias'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subjectAlias: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionEnd'
+     */
+    readonly sessionEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionStart'
+     */
+    readonly sessionStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +173,7 @@ export interface ScanSession extends $ObjectTypeDefinition {
     strictProps: ScanSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ScanSession';
-    description: 'A single non-invasive multimodal capture session performed by a subject stepping into the kizashi sensing pod, gated by verified hardware and consent.';
+    description: 'A consented, encrypted multimodal capture session initiated by a subject stepping into the kizashi sensing pod.';
     displayName: 'Scan Session';
     icon: {
       type: 'blueprint';
@@ -146,18 +182,28 @@ export interface ScanSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      modalityCapability: $ObjectMetadata.Link<ModalityCapability, false>;
       observations: $ObjectMetadata.Link<ModalityObservation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      wellbecomingTrajectory: $ObjectMetadata.Link<WellbecomingTrajectory, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,6 +237,12 @@ export interface ScanSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FusionConfidence'
+       */
+      fusionConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +255,33 @@ export interface ScanSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionStatus'
+       *   display name: 'ModalityCount'
        */
-      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      modalityCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectAlias'
+       *   display name: 'RepositoryAnchorId'
        */
-      subjectAlias: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionEnd'
+       */
+      sessionEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionStart'
+       */
+      sessionStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ModalityObservation } from './ModalityObservation.js';
 import type { TriageReferral } from './TriageReferral.js';
-import type { WellbecomingTrajectory } from './WellbecomingTrajectory.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +18,24 @@ import type {
 
 export namespace AttributionReport {
   export type PropertyKeys =
-    | 'attributionSummary'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fusionConfidence'
+    | 'fusionModelVersion'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'isNonDiagnostic'
-    | 'reportTimestamp'
-    | 'trajectoryId'
+    | 'ontologyVerificationState'
+    | 'overallConfidence'
+    | 'repositoryAnchorId'
+    | 'requiresTriage'
+    | 'signSummary'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observation: $SingleLinkAccessor<ModalityObservation>;
-    readonly trajectories: WellbecomingTrajectory.ObjectSet;
+    readonly sourceObservations: ModalityObservation.ObjectSet;
     readonly triageReferrals: TriageReferral.ObjectSet;
   }
 
@@ -42,9 +43,9 @@ export namespace AttributionReport {
     /**
      *   property status: active
      *
-     *   display name: 'AttributionSummary'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attributionSummary: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,9 +73,15 @@ export namespace AttributionReport {
     /**
      *   property status: active
      *
-     *   display name: 'FusionConfidence'
+     *   display name: 'FusionModelVersion'
      */
-    readonly fusionConfidence: $PropType['double'] | undefined;
+    readonly fusionModelVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +91,33 @@ export namespace AttributionReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsNonDiagnostic'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isNonDiagnostic: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportTimestamp'
+     *   display name: 'OverallConfidence'
      */
-    readonly reportTimestamp: $PropType['timestamp'] | undefined;
+    readonly overallConfidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrajectoryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trajectoryId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresTriage'
+     */
+    readonly requiresTriage: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignSummary'
+     */
+    readonly signSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface AttributionReport extends $ObjectTypeDefinition {
     strictProps: AttributionReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AttributionReport';
-    description: 'A fused, probabilistic non-diagnostic cause-contribution attribution report synthesizing multiple modality observations into a self-referenced wellbecoming trajectory.';
+    description: 'A fused, probabilistic attribution report synthesizing multiple modality observations into a non-diagnostic early-sign awareness summary.';
     displayName: 'Attribution Report';
     icon: {
       type: 'blueprint';
@@ -150,14 +169,13 @@ export interface AttributionReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observation: $ObjectMetadata.Link<ModalityObservation, false>;
-      trajectories: $ObjectMetadata.Link<WellbecomingTrajectory, true>;
+      sourceObservations: $ObjectMetadata.Link<ModalityObservation, true>;
       triageReferrals: $ObjectMetadata.Link<TriageReferral, true>;
     };
     pluralDisplayName: '';
@@ -167,9 +185,9 @@ export interface AttributionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttributionSummary'
+       *   display name: 'CanonicalTargetId'
        */
-      attributionSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +215,15 @@ export interface AttributionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FusionConfidence'
+       *   display name: 'FusionModelVersion'
        */
-      fusionConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      fusionModelVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +233,33 @@ export interface AttributionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNonDiagnostic'
+       *   display name: 'OntologyVerificationState'
        */
-      isNonDiagnostic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportTimestamp'
+       *   display name: 'OverallConfidence'
        */
-      reportTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      overallConfidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrajectoryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      trajectoryId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresTriage'
+       */
+      requiresTriage: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignSummary'
+       */
+      signSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

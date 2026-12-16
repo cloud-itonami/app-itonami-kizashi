@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AttributionReport } from './AttributionReport.js';
+import type { ScanSession } from './ScanSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,34 @@ import type {
 
 export namespace WellbecomingTrajectory {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSelfReferenced'
-    | 'observationCount'
-    | 'trajectoryPhase'
-    | 'trajectoryTimestamp'
+    | 'isStable'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionCount'
+    | 'subjectAlias'
+    | 'trajectoryScore'
+    | 'trajectoryStart'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wellbecomingIndex';
+    | 'validationDigest';
 
   export interface Links {
-    readonly attributionReport: $SingleLinkAccessor<AttributionReport>;
+    readonly sessionHistory: ScanSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +78,51 @@ export namespace WellbecomingTrajectory {
     /**
      *   property status: active
      *
-     *   display name: 'IsSelfReferenced'
+     *   display name: 'IsStable'
      */
-    readonly isSelfReferenced: $PropType['boolean'] | undefined;
+    readonly isStable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationCount'
+     *   display name: 'LastUpdated'
      */
-    readonly observationCount: $PropType['integer'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrajectoryPhase'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly trajectoryPhase: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrajectoryTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trajectoryTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionCount'
+     */
+    readonly sessionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubjectAlias'
+     */
+    readonly subjectAlias: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrajectoryScore'
+     */
+    readonly trajectoryScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrajectoryStart'
+     */
+    readonly trajectoryStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +135,6 @@ export namespace WellbecomingTrajectory {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WellbecomingIndex'
-     */
-    readonly wellbecomingIndex: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +165,7 @@ export interface WellbecomingTrajectory extends $ObjectTypeDefinition {
     strictProps: WellbecomingTrajectory.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WellbecomingTrajectory';
-    description: "A self-referenced longitudinal trajectory tracking a subject's wellbecoming over time, grounded in accumulated sign-sensing observations and attributions.";
+    description: "A self-referenced longitudinal trajectory tracking a subject's wellbecoming over time, updated by successive scan sessions.";
     displayName: 'Wellbecoming Trajectory';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface WellbecomingTrajectory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attributionReport: $ObjectMetadata.Link<AttributionReport, false>;
+      sessionHistory: $ObjectMetadata.Link<ScanSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +225,51 @@ export interface WellbecomingTrajectory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSelfReferenced'
+       *   display name: 'IsStable'
        */
-      isSelfReferenced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationCount'
+       *   display name: 'LastUpdated'
        */
-      observationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrajectoryPhase'
+       *   display name: 'OntologyVerificationState'
        */
-      trajectoryPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrajectoryTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      trajectoryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionCount'
+       */
+      sessionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubjectAlias'
+       */
+      subjectAlias: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrajectoryScore'
+       */
+      trajectoryScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrajectoryStart'
+       */
+      trajectoryStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +282,6 @@ export interface WellbecomingTrajectory extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WellbecomingIndex'
-       */
-      wellbecomingIndex: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.WellbecomingTrajectory';
     status: 'ACTIVE';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateWellbecomingTrajectory {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,50 @@ export namespace updateWellbecomingTrajectory {
       nullable: false;
       type: 'string';
     };
-    isSelfReferenced: {
-      displayName: 'IsSelfReferenced';
+    isStable: {
+      displayName: 'IsStable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    observationCount: {
-      displayName: 'ObservationCount';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionCount: {
+      displayName: 'SessionCount';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
     };
-    trajectoryPhase: {
-      displayName: 'TrajectoryPhase';
+    subjectAlias: {
+      displayName: 'SubjectAlias';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    trajectoryTimestamp: {
-      displayName: 'TrajectoryTimestamp';
+    trajectoryScore: {
+      displayName: 'TrajectoryScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    trajectoryStart: {
+      displayName: 'TrajectoryStart';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -77,18 +107,14 @@ export namespace updateWellbecomingTrajectory {
       nullable: false;
       type: 'string';
     };
-    wellbecomingIndex: {
-      displayName: 'WellbecomingIndex';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
   };
 
   /**
-   * Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs.
+   * Updates a subject's longitudinal wellbecoming trajectory with results from a completed scan session.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,25 +125,31 @@ export namespace updateWellbecomingTrajectory {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSelfReferenced?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isStable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly observationCount: ActionParam.PrimitiveType<'integer'>;
+    readonly lastUpdated: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly trajectoryPhase: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly trajectoryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly subjectAlias: ActionParam.PrimitiveType<'string'>;
+
+    readonly trajectoryScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly trajectoryStart: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wellbecomingIndex?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs.
+     * Updates a subject's longitudinal wellbecoming trajectory with results from a completed scan session.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateWellbecomingTrajectory.Params,
@@ -132,29 +164,33 @@ export namespace updateWellbecomingTrajectory {
 }
 
 /**
- * Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs.
+ * Updates a subject's longitudinal wellbecoming trajectory with results from a completed scan session.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSelfReferenced]
- * @param {ActionParam.PrimitiveType<"integer">} observationCount
- * @param {ActionParam.PrimitiveType<"string">} trajectoryPhase
- * @param {ActionParam.PrimitiveType<"timestamp">} trajectoryTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStable]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastUpdated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [sessionCount]
+ * @param {ActionParam.PrimitiveType<"string">} subjectAlias
+ * @param {ActionParam.PrimitiveType<"double">} [trajectoryScore]
+ * @param {ActionParam.PrimitiveType<"timestamp">} trajectoryStart
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [wellbecomingIndex]
  */
 export interface updateWellbecomingTrajectory extends ActionDefinition<updateWellbecomingTrajectory.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateWellbecomingTrajectory';
-    description: 'Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs.';
+    description: "Updates a subject's longitudinal wellbecoming trajectory with results from a completed scan session.";
     displayName: 'Update Wellbecoming Trajectory';
     modifiedEntities: {
       WellbecomingTrajectory: {

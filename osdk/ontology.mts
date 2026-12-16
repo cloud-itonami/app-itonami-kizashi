@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kizashi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objScanSession = defineObject({
   apiName: "ScanSession",
   displayName: "Scan Session",
   pluralDisplayName: "Scan Sessions",
-  description: "A single non-invasive multimodal capture session performed by a subject stepping into the kizashi sensing pod, gated by verified hardware and consent.",
+  description: "A consented, encrypted multimodal capture session initiated by a subject stepping into the kizashi sensing pod.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionTimestamp: ts(),
-    subjectAlias: str(),
+    sessionStart: ts(),
+    sessionEnd: ts(),
     consentGranted: bool(),
     hardwareVerified: bool(),
-    sessionStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    modalityCount: int(),
+    fusionConfidence: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +156,25 @@ export const objModalityObservation = defineObject({
   apiName: "ModalityObservation",
   displayName: "Modality Observation",
   pluralDisplayName: "Modality Observations",
-  description: "A single encrypted, non-diagnostic observation emitted by one modality during a scan session, representing a sign (兆候) of physical burden.",
+  description: "A single encrypted observation emitted by one modality during a scan session, representing a non-diagnostic sign of physical burden.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    modalityId: str(),
+    observedAt: ts(),
+    modalityType: str(),
     signCategory: str(),
-    confidenceScore: dbl(),
-    observationTimestamp: ts(),
+    signalAmplitude: dbl(),
     encryptedPayload: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isAnomalous: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +184,24 @@ export const objAttributionReport = defineObject({
   apiName: "AttributionReport",
   displayName: "Attribution Report",
   pluralDisplayName: "Attribution Reports",
-  description: "A fused, probabilistic non-diagnostic cause-contribution attribution report synthesizing multiple modality observations into a self-referenced wellbecoming trajectory.",
+  description: "A fused, probabilistic attribution report synthesizing multiple modality observations into a non-diagnostic early-sign awareness summary.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportTimestamp: ts(),
-    fusionConfidence: dbl(),
-    attributionSummary: str(),
-    isNonDiagnostic: bool(),
-    trajectoryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    generatedAt: ts(),
+    fusionModelVersion: str(),
+    overallConfidence: dbl(),
+    signSummary: str(),
+    requiresTriage: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +211,24 @@ export const objTriageReferral = defineObject({
   apiName: "TriageReferral",
   displayName: "Triage Referral",
   pluralDisplayName: "Triage Referrals",
-  description: "A non-diagnostic triage suggestion emitted when sign-sensing observations exceed thresholds, routing to a licensed clinician for further evaluation.",
+  description: "A non-diagnostic referral from kizashi to mitate (the diagnostic layer) when early signs warrant clinical attention.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    referralTimestamp: ts(),
+    referredAt: ts(),
     referralUrgency: str(),
     referralReason: str(),
-    clinicianOversightRequired: bool(),
-    referralStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    acknowledgedByMitate: bool(),
+    councilOversightRequired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +238,25 @@ export const objWellbecomingTrajectory = defineObject({
   apiName: "WellbecomingTrajectory",
   displayName: "Wellbecoming Trajectory",
   pluralDisplayName: "Wellbecoming Trajectorys",
-  description: "A self-referenced longitudinal trajectory tracking a subject's wellbecoming over time, grounded in accumulated sign-sensing observations and attributions.",
+  description: "A self-referenced longitudinal trajectory tracking a subject's wellbecoming over time, updated by successive scan sessions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    trajectoryTimestamp: ts(),
-    trajectoryPhase: str(),
-    observationCount: int(),
-    wellbecomingIndex: dbl(),
-    isSelfReferenced: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    subjectAlias: str(),
+    trajectoryStart: ts(),
+    lastUpdated: ts(),
+    trajectoryScore: dbl(),
+    sessionCount: int(),
+    isStable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,21 +266,24 @@ export const objModalityCapability = defineObject({
   apiName: "ModalityCapability",
   displayName: "Modality Capability",
   pluralDisplayName: "Modality Capabilitys",
-  description: "A registered sensing modality with its hardware verification status, governance gates, and capability boundaries within the kizashi substrate.",
+  description: "A registered hardware modality capability gated by verified hardware, medical-device boundaries, and licensed oversight.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    modalityName: str(),
-    hardwareVerified: bool(),
-    governanceTier: str(),
-    isLiveEnabled: bool(),
-    registrationTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    capabilityName: str(),
+    registeredAt: ts(),
+    hardwareCertified: bool(),
+    deviceBoundaryCompliant: bool(),
+    licensedOversightActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -247,31 +312,31 @@ export const linkScanSessionObservations = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkObservationAttribution = defineLink({
-  apiName: "observationAttribution",
+export const linkAttributionSourceObservations = defineLink({
+  apiName: "attributionSourceObservations",
   one: {
-    object: objModalityObservation,
+    object: objAttributionReport,
     metadata: {
-      apiName: "attributionReports",
-      displayName: "attributionReports",
-      pluralDisplayName: "attributionReports",
+      apiName: "sourceObservations",
+      displayName: "sourceObservations",
+      pluralDisplayName: "sourceObservations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAttributionReport,
+    object: objModalityObservation,
     metadata: {
-      apiName: "observation",
-      displayName: "observation",
-      pluralDisplayName: "observation",
+      apiName: "attributionReport",
+      displayName: "attributionReport",
+      pluralDisplayName: "attributionReport",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAttributionTriage = defineLink({
-  apiName: "attributionTriage",
+export const linkAttributionTriageReferral = defineLink({
+  apiName: "attributionTriageReferral",
   one: {
     object: objAttributionReport,
     metadata: {
@@ -293,42 +358,42 @@ export const linkAttributionTriage = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAttributionTrajectory = defineLink({
-  apiName: "attributionTrajectory",
+export const linkWellbecomingSessionHistory = defineLink({
+  apiName: "wellbecomingSessionHistory",
   one: {
-    object: objAttributionReport,
+    object: objWellbecomingTrajectory,
     metadata: {
-      apiName: "trajectories",
-      displayName: "trajectories",
-      pluralDisplayName: "trajectories",
+      apiName: "sessionHistory",
+      displayName: "sessionHistory",
+      pluralDisplayName: "sessionHistory",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWellbecomingTrajectory,
+    object: objScanSession,
     metadata: {
-      apiName: "attributionReport",
-      displayName: "attributionReport",
-      pluralDisplayName: "attributionReport",
+      apiName: "wellbecomingTrajectory",
+      displayName: "wellbecomingTrajectory",
+      pluralDisplayName: "wellbecomingTrajectory",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkModalityObservationSource = defineLink({
-  apiName: "modalityObservationSource",
+export const linkModalityCapabilitySessionCoverage = defineLink({
+  apiName: "modalityCapabilitySessionCoverage",
   one: {
     object: objModalityCapability,
     metadata: {
-      apiName: "observations",
-      displayName: "observations",
-      pluralDisplayName: "observations",
+      apiName: "coveredSessions",
+      displayName: "coveredSessions",
+      pluralDisplayName: "coveredSessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objModalityObservation,
+    object: objScanSession,
     metadata: {
       apiName: "modalityCapability",
       displayName: "modalityCapability",
@@ -339,16 +404,62 @@ export const linkModalityObservationSource = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kizashiSignSensingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kizashiSignSensingGovernedRecords",
+      displayName: "kizashiSignSensingGovernedRecords",
+      pluralDisplayName: "kizashiSignSensingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objScanSession,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kizashiSignSensingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kizashiSignSensingDomainItems",
+      displayName: "kizashiSignSensingDomainItems",
+      pluralDisplayName: "kizashiSignSensingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objScanSession,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionInitiateScanSession = defineCreateObjectAction({
   objectType: objScanSession,
   apiName: "initiate-scan-session",
   displayName: "Initiate Scan Session",
-  description: "Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'.",
+  description: "Creates a new scan session after verifying subject consent and hardware integrity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionTimestamp: reqTs(),
-    subjectAlias: reqStr(),
+    sessionStart: reqTs(),
+    sessionEnd: reqTs(),
     consentGranted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -362,13 +473,13 @@ export const actionEmitModalityObservation = defineCreateObjectAction({
   objectType: objModalityObservation,
   apiName: "emit-modality-observation",
   displayName: "Emit Modality Observation",
-  description: "Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session.",
+  description: "Records an encrypted observation from an active modality during a scan session.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    modalityId: reqStr(),
+    observedAt: reqTs(),
+    modalityType: reqStr(),
     signCategory: reqStr(),
-    confidenceScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +492,13 @@ export const actionFuseAttributionReport = defineCreateObjectAction({
   objectType: objAttributionReport,
   apiName: "fuse-attribution-report",
   displayName: "Fuse Attribution Report",
-  description: "Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty.",
+  description: "Synthesizes multiple modality observations into a probabilistic non-diagnostic attribution report.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportTimestamp: reqTs(),
-    fusionConfidence: reqDbl(),
-    attributionSummary: reqStr(),
+    generatedAt: reqTs(),
+    fusionModelVersion: reqStr(),
+    overallConfidence: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +511,13 @@ export const actionEscalateTriageReferral = defineCreateObjectAction({
   objectType: objTriageReferral,
   apiName: "escalate-triage-referral",
   displayName: "Escalate Triage Referral",
-  description: "Emits a non-diagnostic triage referral when fused observations exceed sign-sensing thresholds, routing to licensed-clinician oversight.",
+  description: "Issues a non-diagnostic triage referral to the mitate diagnostic layer when early signs warrant attention.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    referralTimestamp: reqTs(),
+    referredAt: reqTs(),
     referralUrgency: reqStr(),
     referralReason: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateWellbecomingTrajectory = defineCreateObjectAction({
-  objectType: objWellbecomingTrajectory,
-  apiName: "update-wellbecoming-trajectory",
-  displayName: "Update Wellbecoming Trajectory",
-  description: "Recalculates the composite wellbecoming index and advances the trajectory phase based on new attribution inputs.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    trajectoryTimestamp: reqTs(),
-    trajectoryPhase: reqStr(),
-    observationCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +530,32 @@ export const actionRegisterModalityCapability = defineCreateObjectAction({
   objectType: objModalityCapability,
   apiName: "register-modality-capability",
   displayName: "Register Modality Capability",
-  description: "Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate.",
+  description: "Registers a new hardware modality capability after passing certification and boundary compliance checks.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    modalityName: reqStr(),
-    hardwareVerified: reqBool(),
-    governanceTier: reqStr(),
+    capabilityName: reqStr(),
+    registeredAt: reqTs(),
+    hardwareCertified: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateWellbecomingTrajectory = defineCreateObjectAction({
+  objectType: objWellbecomingTrajectory,
+  apiName: "update-wellbecoming-trajectory",
+  displayName: "Update Wellbecoming Trajectory",
+  description: "Updates a subject's longitudinal wellbecoming trajectory with results from a completed scan session.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    subjectAlias: reqStr(),
+    trajectoryStart: reqTs(),
+    lastUpdated: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

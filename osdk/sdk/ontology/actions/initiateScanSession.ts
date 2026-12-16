@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateScanSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     consentGranted: {
       displayName: 'ConsentGranted';
       multiplicity: false;
@@ -41,6 +47,12 @@ export namespace initiateScanSession {
       nullable: false;
       type: 'string';
     };
+    fusionConfidence: {
+      displayName: 'FusionConfidence';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -53,23 +65,35 @@ export namespace initiateScanSession {
       nullable: true;
       type: 'boolean';
     };
-    sessionStatus: {
-      displayName: 'SessionStatus';
+    modalityCount: {
+      displayName: 'ModalityCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sessionTimestamp: {
-      displayName: 'SessionTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionEnd: {
+      displayName: 'SessionEnd';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    subjectAlias: {
-      displayName: 'SubjectAlias';
+    sessionStart: {
+      displayName: 'SessionStart';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,11 @@ export namespace initiateScanSession {
   };
 
   /**
-   * Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'.
+   * Creates a new scan session after verifying subject consent and hardware integrity.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly consentGranted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -99,15 +125,21 @@ export namespace initiateScanSession {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fusionConfidence?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly hardwareVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sessionStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly modalityCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly sessionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subjectAlias: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionEnd: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly sessionStart: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace initiateScanSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'.
+     * Creates a new scan session after verifying subject consent and hardware integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateScanSession.Params,
@@ -132,29 +164,33 @@ export namespace initiateScanSession {
 }
 
 /**
- * Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'.
+ * Creates a new scan session after verifying subject consent and hardware integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"boolean">} consentGranted
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [fusionConfidence]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [hardwareVerified]
- * @param {ActionParam.PrimitiveType<"string">} [sessionStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} sessionTimestamp
- * @param {ActionParam.PrimitiveType<"string">} subjectAlias
+ * @param {ActionParam.PrimitiveType<"integer">} [modalityCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionEnd
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionStart
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateScanSession extends ActionDefinition<initiateScanSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateScanSession';
-    description: "Creates a new scan session after verifying subject consent and hardware gates, transitioning status to 'initiated'.";
+    description: 'Creates a new scan session after verifying subject consent and hardware integrity.';
     displayName: 'Initiate Scan Session';
     modifiedEntities: {
       ScanSession: {

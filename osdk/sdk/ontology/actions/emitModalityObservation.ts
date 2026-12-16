@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitModalityObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +53,41 @@ export namespace emitModalityObservation {
       nullable: false;
       type: 'string';
     };
-    modalityId: {
-      displayName: 'ModalityId';
+    isAnomalous: {
+      displayName: 'IsAnomalous';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    modalityType: {
+      displayName: 'ModalityType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    observationTimestamp: {
-      displayName: 'ObservationTimestamp';
+    observedAt: {
+      displayName: 'ObservedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalAmplitude: {
+      displayName: 'SignalAmplitude';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     signCategory: {
       displayName: 'SignCategory';
@@ -86,10 +110,10 @@ export namespace emitModalityObservation {
   };
 
   /**
-   * Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session.
+   * Records an encrypted observation from an active modality during a scan session.
    */
   export interface Params {
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +127,17 @@ export namespace emitModalityObservation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly modalityId: ActionParam.PrimitiveType<'string'>;
+    readonly isAnomalous?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly observationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly modalityType: ActionParam.PrimitiveType<'string'>;
+
+    readonly observedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalAmplitude?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly signCategory: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace emitModalityObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session.
+     * Records an encrypted observation from an active modality during a scan session.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitModalityObservation.Params,
@@ -132,21 +164,25 @@ export namespace emitModalityObservation {
 }
 
 /**
- * Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session.
+ * Records an encrypted observation from an active modality during a scan session.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [encryptedPayload]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} modalityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [observationTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAnomalous]
+ * @param {ActionParam.PrimitiveType<"string">} modalityType
+ * @param {ActionParam.PrimitiveType<"timestamp">} observedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [signalAmplitude]
  * @param {ActionParam.PrimitiveType<"string">} signCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace emitModalityObservation {
 export interface emitModalityObservation extends ActionDefinition<emitModalityObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitModalityObservation';
-    description: 'Records a new encrypted, non-diagnostic observation from a verified modality into an active scan session.';
+    description: 'Records an encrypted observation from an active modality during a scan session.';
     displayName: 'Emit Modality Observation';
     modifiedEntities: {
       ModalityObservation: {

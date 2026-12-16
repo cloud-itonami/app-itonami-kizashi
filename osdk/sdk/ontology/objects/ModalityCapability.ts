@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ModalityObservation } from './ModalityObservation.js';
+import type { ScanSession } from './ScanSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,51 @@ import type {
 
 export namespace ModalityCapability {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capabilityName'
     | 'createdAt'
+    | 'deviceBoundaryCompliant'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governanceTier'
-    | 'hardwareVerified'
-    | 'isLiveEnabled'
-    | 'modalityName'
-    | 'registrationTimestamp'
+    | 'hardwareCertified'
+    | 'licensedOversightActive'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observations: ModalityObservation.ObjectSet;
+    readonly coveredSessions: ScanSession.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityName'
+     */
+    readonly capabilityName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeviceBoundaryCompliant'
+     */
+    readonly deviceBoundaryCompliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +89,33 @@ export namespace ModalityCapability {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceTier'
+     *   display name: 'HardwareCertified'
      */
-    readonly governanceTier: $PropType['string'] | undefined;
+    readonly hardwareCertified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HardwareVerified'
+     *   display name: 'LicensedOversightActive'
      */
-    readonly hardwareVerified: $PropType['boolean'] | undefined;
+    readonly licensedOversightActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsLiveEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLiveEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModalityName'
+     *   display name: 'RegisteredAt'
      */
-    readonly modalityName: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ModalityCapability extends $ObjectTypeDefinition {
     strictProps: ModalityCapability.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ModalityCapability';
-    description: 'A registered sensing modality with its hardware verification status, governance gates, and capability boundaries within the kizashi substrate.';
+    description: 'A registered hardware modality capability gated by verified hardware, medical-device boundaries, and licensed oversight.';
     displayName: 'Modality Capability';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface ModalityCapability extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<ModalityObservation, true>;
+      coveredSessions: $ObjectMetadata.Link<ScanSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,27 @@ export interface ModalityCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityName'
+       */
+      capabilityName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeviceBoundaryCompliant'
+       */
+      deviceBoundaryCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +230,33 @@ export interface ModalityCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceTier'
+       *   display name: 'HardwareCertified'
        */
-      governanceTier: $PropertyDef<'string', 'nullable', 'single'>;
+      hardwareCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HardwareVerified'
+       *   display name: 'LicensedOversightActive'
        */
-      hardwareVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      licensedOversightActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsLiveEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      isLiveEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModalityName'
+       *   display name: 'RegisteredAt'
        */
-      modalityName: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

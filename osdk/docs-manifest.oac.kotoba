@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kizashi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kizashisignsensing.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kizashi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 12756)
+    (:md/sha256 "d9353b12dbe84d4df1289df951eb0ced6056ced193c0302babf2e38ce145d361"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2503)
+    (:md/sha256 "32a2854d8cc0c88c35d5ea908ecbe985843fade7b7646d0e5d1a06485162a1df"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2941)
+    (:md/sha256 "fc8b38fbbba7a93ec2122202f051a8ad3c1e1e344f1ad2a0e08998d43e02e7a0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "contracts/lexicons/R1-ENFORCEMENT.md")
+    (:md/role :doc)
+    (:md/bytes 5731)
+    (:md/sha256 "e4f529bb5ce46caa329a9e337193d55d7db77aaa3c47bc9f7ceafb201470cad5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "contracts/lexicons/README.md")
+    (:md/role :readme)
+    (:md/bytes 2862)
+    (:md/sha256 "80aa5e2a7d892f382cb04d037bfaeda741ddc9bc776cd024dfc247823b2d8949"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "registry/SCALING.md")
+    (:md/role :doc)
+    (:md/bytes 4746)
+    (:md/sha256 "7bbae4a9f7bcf711f881c68740a3115d6f1e598dd675eea243c28ab40f8a9057"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 7025)
+    (:md/sha256 "8e30cfdb20bf3a2819ec37f61c687f6e6f5a71138dab302f581f80ab92a0d06c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "registry/examples/README.md")
+    (:md/role :readme)
+    (:md/bytes 3378)
+    (:md/sha256 "aeefec815471a75af5ae95ba3828d1ab122276c6b2e174446161ac26a8c843e5"))
+
+)
