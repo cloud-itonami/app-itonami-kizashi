@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fuseAttributionReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attributionSummary: {
-      displayName: 'AttributionSummary';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,11 +41,17 @@ export namespace fuseAttributionReport {
       nullable: false;
       type: 'string';
     };
-    fusionConfidence: {
-      displayName: 'FusionConfidence';
+    fusionModelVersion: {
+      displayName: 'FusionModelVersion';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    generatedAt: {
+      displayName: 'GeneratedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,20 +59,32 @@ export namespace fuseAttributionReport {
       nullable: false;
       type: 'string';
     };
-    isNonDiagnostic: {
-      displayName: 'IsNonDiagnostic';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    overallConfidence: {
+      displayName: 'OverallConfidence';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiresTriage: {
+      displayName: 'RequiresTriage';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    reportTimestamp: {
-      displayName: 'ReportTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    trajectoryId: {
-      displayName: 'TrajectoryId';
+    signSummary: {
+      displayName: 'SignSummary';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,10 @@ export namespace fuseAttributionReport {
   };
 
   /**
-   * Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty.
+   * Synthesizes multiple modality observations into a probabilistic non-diagnostic attribution report.
    */
   export interface Params {
-    readonly attributionSummary: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +117,21 @@ export namespace fuseAttributionReport {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fusionConfidence: ActionParam.PrimitiveType<'double'>;
+    readonly fusionModelVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isNonDiagnostic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly overallConfidence: ActionParam.PrimitiveType<'double'>;
 
-    readonly trajectoryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requiresTriage?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly signSummary?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace fuseAttributionReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty.
+     * Synthesizes multiple modality observations into a probabilistic non-diagnostic attribution report.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fuseAttributionReport.Params,
@@ -132,29 +156,32 @@ export namespace fuseAttributionReport {
 }
 
 /**
- * Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty.
+ * Synthesizes multiple modality observations into a probabilistic non-diagnostic attribution report.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attributionSummary
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} fusionConfidence
+ * @param {ActionParam.PrimitiveType<"string">} fusionModelVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isNonDiagnostic]
- * @param {ActionParam.PrimitiveType<"timestamp">} reportTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [trajectoryId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} overallConfidence
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [requiresTriage]
+ * @param {ActionParam.PrimitiveType<"string">} [signSummary]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fuseAttributionReport extends ActionDefinition<fuseAttributionReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fuseAttributionReport';
-    description: 'Synthesizes multiple modality observations into a probabilistic non-diagnostic cause-contribution attribution with calibrated uncertainty.';
+    description: 'Synthesizes multiple modality observations into a probabilistic non-diagnostic attribution report.';
     displayName: 'Fuse Attribution Report';
     modifiedEntities: {
       AttributionReport: {

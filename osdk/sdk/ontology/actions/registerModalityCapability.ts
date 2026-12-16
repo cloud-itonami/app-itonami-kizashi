@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerModalityCapability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capabilityName: {
+      displayName: 'CapabilityName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deviceBoundaryCompliant: {
+      displayName: 'DeviceBoundaryCompliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,35 +59,35 @@ export namespace registerModalityCapability {
       nullable: false;
       type: 'string';
     };
-    governanceTier: {
-      displayName: 'GovernanceTier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    hardwareVerified: {
-      displayName: 'HardwareVerified';
+    hardwareCertified: {
+      displayName: 'HardwareCertified';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    isLiveEnabled: {
-      displayName: 'IsLiveEnabled';
+    licensedOversightActive: {
+      displayName: 'LicensedOversightActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    modalityName: {
-      displayName: 'ModalityName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    registrationTimestamp: {
-      displayName: 'RegistrationTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,16 @@ export namespace registerModalityCapability {
   };
 
   /**
-   * Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate.
+   * Registers a new hardware modality capability after passing certification and boundary compliance checks.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityName: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deviceBoundaryCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +123,15 @@ export namespace registerModalityCapability {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceTier: ActionParam.PrimitiveType<'string'>;
+    readonly hardwareCertified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly hardwareVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly licensedOversightActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isLiveEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly modalityName: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerModalityCapability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate.
+     * Registers a new hardware modality capability after passing certification and boundary compliance checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerModalityCapability.Params,
@@ -132,29 +156,32 @@ export namespace registerModalityCapability {
 }
 
 /**
- * Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate.
+ * Registers a new hardware modality capability after passing certification and boundary compliance checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} capabilityName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [deviceBoundaryCompliant]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governanceTier
- * @param {ActionParam.PrimitiveType<"boolean">} hardwareVerified
- * @param {ActionParam.PrimitiveType<"boolean">} [isLiveEnabled]
- * @param {ActionParam.PrimitiveType<"string">} modalityName
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} hardwareCertified
+ * @param {ActionParam.PrimitiveType<"boolean">} [licensedOversightActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerModalityCapability extends ActionDefinition<registerModalityCapability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerModalityCapability';
-    description: 'Registers a new sensing modality with hardware verification and governance tier assignment within the kizashi substrate.';
+    description: 'Registers a new hardware modality capability after passing certification and boundary compliance checks.';
     displayName: 'Register Modality Capability';
     modifiedEntities: {
       ModalityCapability: {

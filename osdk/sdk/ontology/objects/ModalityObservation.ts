@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ScanSession } from './ScanSession.js';
 import type { AttributionReport } from './AttributionReport.js';
-import type { ModalityCapability } from './ModalityCapability.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +18,25 @@ import type {
 
 export namespace ModalityObservation {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'encryptedPayload'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'modalityId'
-    | 'observationTimestamp'
+    | 'isAnomalous'
+    | 'modalityType'
+    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signalAmplitude'
     | 'signCategory'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attributionReports: AttributionReport.ObjectSet;
-    readonly modalityCapability: $SingleLinkAccessor<ModalityCapability>;
+    readonly attributionReport: $SingleLinkAccessor<AttributionReport>;
     readonly scanSession: $SingleLinkAccessor<ScanSession>;
   }
 
@@ -42,9 +44,9 @@ export namespace ModalityObservation {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +86,39 @@ export namespace ModalityObservation {
     /**
      *   property status: active
      *
-     *   display name: 'ModalityId'
+     *   display name: 'IsAnomalous'
      */
-    readonly modalityId: $PropType['string'] | undefined;
+    readonly isAnomalous: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationTimestamp'
+     *   display name: 'ModalityType'
      */
-    readonly observationTimestamp: $PropType['timestamp'] | undefined;
+    readonly modalityType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObservedAt'
+     */
+    readonly observedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalAmplitude'
+     */
+    readonly signalAmplitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +167,7 @@ export interface ModalityObservation extends $ObjectTypeDefinition {
     strictProps: ModalityObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ModalityObservation';
-    description: 'A single encrypted, non-diagnostic observation emitted by one modality during a scan session, representing a sign (兆候) of physical burden.';
+    description: 'A single encrypted observation emitted by one modality during a scan session, representing a non-diagnostic sign of physical burden.';
     displayName: 'Modality Observation';
     icon: {
       type: 'blueprint';
@@ -150,14 +176,13 @@ export interface ModalityObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attributionReports: $ObjectMetadata.Link<AttributionReport, true>;
-      modalityCapability: $ObjectMetadata.Link<ModalityCapability, false>;
+      attributionReport: $ObjectMetadata.Link<AttributionReport, false>;
       scanSession: $ObjectMetadata.Link<ScanSession, false>;
     };
     pluralDisplayName: '';
@@ -167,9 +192,9 @@ export interface ModalityObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +234,39 @@ export interface ModalityObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModalityId'
+       *   display name: 'IsAnomalous'
        */
-      modalityId: $PropertyDef<'string', 'nullable', 'single'>;
+      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationTimestamp'
+       *   display name: 'ModalityType'
        */
-      observationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      modalityType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObservedAt'
+       */
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalAmplitude'
+       */
+      signalAmplitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

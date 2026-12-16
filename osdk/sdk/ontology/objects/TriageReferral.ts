@@ -17,16 +17,19 @@ import type {
 
 export namespace TriageReferral {
   export type PropertyKeys =
-    | 'clinicianOversightRequired'
+    | 'acknowledgedByMitate'
+    | 'canonicalTargetId'
+    | 'councilOversightRequired'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'referralReason'
-    | 'referralStatus'
-    | 'referralTimestamp'
     | 'referralUrgency'
+    | 'referredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,21 @@ export namespace TriageReferral {
     /**
      *   property status: active
      *
-     *   display name: 'ClinicianOversightRequired'
+     *   display name: 'AcknowledgedByMitate'
      */
-    readonly clinicianOversightRequired: $PropType['boolean'] | undefined;
+    readonly acknowledgedByMitate: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CouncilOversightRequired'
+     */
+    readonly councilOversightRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +89,33 @@ export namespace TriageReferral {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReferralReason'
      */
     readonly referralReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferralStatus'
-     */
-    readonly referralStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReferralTimestamp'
-     */
-    readonly referralTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ReferralUrgency'
      */
     readonly referralUrgency: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReferredAt'
+     */
+    readonly referredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface TriageReferral extends $ObjectTypeDefinition {
     strictProps: TriageReferral.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TriageReferral';
-    description: 'A non-diagnostic triage suggestion emitted when sign-sensing observations exceed thresholds, routing to a licensed clinician for further evaluation.';
+    description: 'A non-diagnostic referral from kizashi to mitate (the diagnostic layer) when early signs warrant clinical attention.';
     displayName: 'Triage Referral';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface TriageReferral extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attributionReport: $ObjectMetadata.Link<AttributionReport, false>;
@@ -161,9 +182,21 @@ export interface TriageReferral extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClinicianOversightRequired'
+       *   display name: 'AcknowledgedByMitate'
        */
-      clinicianOversightRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      acknowledgedByMitate: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CouncilOversightRequired'
+       */
+      councilOversightRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +230,33 @@ export interface TriageReferral extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReferralReason'
        */
       referralReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferralStatus'
-       */
-      referralStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReferralTimestamp'
-       */
-      referralTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ReferralUrgency'
        */
       referralUrgency: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReferredAt'
+       */
+      referredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
