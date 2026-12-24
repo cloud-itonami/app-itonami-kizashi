@@ -2488,16 +2488,20 @@
                 "active": {}
               }
             },
-            "trajectoryScore": {
-              "apiName": "trajectoryScore",
+            "trajectoryDirection": {
+              "apiName": "trajectoryDirection",
               "displayMetadata": {
-                "displayName": "TrajectoryScore",
+                "displayName": "TrajectoryDirection",
                 "visibility": "NORMAL"
               },
               "indexedForSearch": true,
               "type": {
-                "type": "double",
-                "double": {}
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
               },
               "typeClasses": [
                 {
@@ -2892,9 +2896,9 @@
                     "type": "column",
                     "column": "lastUpdated"
                   },
-                  "trajectoryScore": {
+                  "trajectoryDirection": {
                     "type": "column",
-                    "column": "trajectoryScore"
+                    "column": "trajectoryDirection"
                   },
                   "sessionCount": {
                     "type": "column",
@@ -8104,9 +8108,9 @@
                         "type": "parameterId",
                         "parameterId": "lastUpdated"
                       },
-                      "trajectoryScore": {
+                      "trajectoryDirection": {
                         "type": "parameterId",
-                        "parameterId": "trajectoryScore"
+                        "parameterId": "trajectoryDirection"
                       },
                       "sessionCount": {
                         "type": "parameterId",
@@ -8286,12 +8290,12 @@
                   },
                   "conditionalOverrides": []
                 },
-                "trajectoryScore": {
+                "trajectoryDirection": {
                   "defaultValidation": {
                     "display": {
                       "renderHint": {
-                        "type": "numericInput",
-                        "numericInput": {}
+                        "type": "textInput",
+                        "textInput": {}
                       },
                       "visibility": {
                         "type": "editable",
@@ -8300,10 +8304,10 @@
                     },
                     "validation": {
                       "allowedValues": {
-                        "type": "range",
-                        "range": {
-                          "type": "range",
-                          "range": {}
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
                         }
                       },
                       "required": {
@@ -8719,7 +8723,7 @@
               "validationDigest",
               "governanceStatus",
               "createdAt",
-              "trajectoryScore",
+              "trajectoryDirection",
               "sessionCount",
               "isStable",
               "repositoryAnchorId",
@@ -8777,14 +8781,14 @@
                   "typeClasses": []
                 }
               },
-              "trajectoryScore": {
-                "id": "trajectoryScore",
+              "trajectoryDirection": {
+                "id": "trajectoryDirection",
                 "type": {
-                  "type": "double",
-                  "double": {}
+                  "type": "string",
+                  "string": {}
                 },
                 "displayMetadata": {
-                  "displayName": "TrajectoryScore",
+                  "displayName": "TrajectoryDirection",
                   "description": "",
                   "typeClasses": []
                 }

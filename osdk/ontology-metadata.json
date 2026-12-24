@@ -1151,12 +1151,12 @@
           "required": true,
           "typeClasses": []
         },
-        "trajectoryScore": {
+        "trajectoryDirection": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TrajectoryScore",
+          "displayName": "TrajectoryDirection",
           "required": false,
           "typeClasses": []
         },
@@ -2655,12 +2655,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trajectoryScore": {
+          "trajectoryDirection": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TrajectoryScore",
-            "rid": "ri.WellbecomingTrajectory.trajectoryScore",
+            "displayName": "TrajectoryDirection",
+            "rid": "ri.WellbecomingTrajectory.trajectoryDirection",
             "status": {
               "type": "active"
             },
