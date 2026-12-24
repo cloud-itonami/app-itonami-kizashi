@@ -10,7 +10,7 @@ iyashi treats. Non-diagnostic, anti-pseudoscience, encrypted, consent-bound.
 | Cells | 🟡 6 path-reserved (import-time RuntimeError per G2 privacy invariant) |
 | Manifest | ✅ `manifest.edn` — `constitutionalGates` (G1–G14) machine-readable |
 | Tests | ✅ `methods/test_charter_gates.cljc` — **7 tests, green** (added 2026-06-17); `./run_tests.sh` |
-| Methods | 🟡 offline engine = R1 |
+| Methods | 🟡 trajectory engine on synthetic data (`osdk/trajectory.mts`); the other methods and any real scan = R1 |
 
 ## Charter gates pinned by the new charter-gate test
 

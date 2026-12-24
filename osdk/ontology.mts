@@ -247,7 +247,7 @@ export const objWellbecomingTrajectory = defineObject({
     subjectAlias: str(),
     trajectoryStart: ts(),
     lastUpdated: ts(),
-    trajectoryScore: dbl(),
+    trajectoryDirection: str(),
     sessionCount: int(),
     isStable: bool(),
     repositoryAnchorId: str(),

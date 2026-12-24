@@ -1,9 +1,9 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kizashi-v1",
   "ontologyApiName": "cloudItonamiAppItonamiKizashi",
-  "ontologySha256": "023a06f1344f2f7789fd7781bfc6ef572428c59f537a66c2bd962ebe3ff02eaf",
-  "ontologyMetadataSha256": "bd5203cce21fe6d04c97408600aca994018f9686f506f43d28435c49ac0790d4",
-  "sdkTreeSha256": "2153446d26171424e8ce6f295d5b3e7f5500f2f5a31c243f2ea7646be53c1ad3",
+  "ontologySha256": "2963eefbd82bb1e003ba31a694ee0f55af325036c502b784a3eeda1cd3b9718f",
+  "ontologyMetadataSha256": "a47b10f663f18efa1241cbf3867c7b41d4329199445e6a102e3e6c50b530c727",
+  "sdkTreeSha256": "07cb7665f4a52ba5c41fa12c6a39d11f9cd6e0a92e230111643c419e9085e023",
   "fileCount": 22,
   "files": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "path": "sdk/ontology/actions/updateWellbecomingTrajectory.ts",
-      "sha256": "3333a6ccd309e7f93ec958526622ea416ec62d402d4a2421f7164ef194f2ee34"
+      "sha256": "944ad3d780ac663075ff1eefff6b83f7c548323eb5446c7a8e4d4d8e4e80b82e"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -88,7 +88,7 @@
     },
     {
       "path": "sdk/ontology/objects/WellbecomingTrajectory.ts",
-      "sha256": "ce02ea10530ddd53f593ab6c7ebc646bbcadb77913946f89d482905c6c1dc07e"
+      "sha256": "d0c1bbee5421758dc886f50d52b57206c3c8582b64fca0943dde10ff7f7025c3"
     },
     {
       "path": "sdk/ontology/queries.ts",

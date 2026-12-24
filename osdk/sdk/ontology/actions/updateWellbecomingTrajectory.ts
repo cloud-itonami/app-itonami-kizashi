@@ -83,11 +83,11 @@ export namespace updateWellbecomingTrajectory {
       nullable: false;
       type: 'string';
     };
-    trajectoryScore: {
-      displayName: 'TrajectoryScore';
+    trajectoryDirection: {
+      displayName: 'TrajectoryDirection';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     trajectoryStart: {
       displayName: 'TrajectoryStart';
@@ -137,7 +137,7 @@ export namespace updateWellbecomingTrajectory {
 
     readonly subjectAlias: ActionParam.PrimitiveType<'string'>;
 
-    readonly trajectoryScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly trajectoryDirection?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trajectoryStart: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -182,7 +182,7 @@ export namespace updateWellbecomingTrajectory {
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [sessionCount]
  * @param {ActionParam.PrimitiveType<"string">} subjectAlias
- * @param {ActionParam.PrimitiveType<"double">} [trajectoryScore]
+ * @param {ActionParam.PrimitiveType<"string">} [trajectoryDirection]
  * @param {ActionParam.PrimitiveType<"timestamp">} trajectoryStart
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest

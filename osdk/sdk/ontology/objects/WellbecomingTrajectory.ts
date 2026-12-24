@@ -29,7 +29,7 @@ export namespace WellbecomingTrajectory {
     | 'repositoryAnchorId'
     | 'sessionCount'
     | 'subjectAlias'
-    | 'trajectoryScore'
+    | 'trajectoryDirection'
     | 'trajectoryStart'
     | 'updatedAt'
     | 'validationDigest';
@@ -114,9 +114,9 @@ export namespace WellbecomingTrajectory {
     /**
      *   property status: active
      *
-     *   display name: 'TrajectoryScore'
+     *   display name: 'TrajectoryDirection'
      */
-    readonly trajectoryScore: $PropType['double'] | undefined;
+    readonly trajectoryDirection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -261,9 +261,9 @@ export interface WellbecomingTrajectory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TrajectoryScore'
+       *   display name: 'TrajectoryDirection'
        */
-      trajectoryScore: $PropertyDef<'double', 'nullable', 'single'>;
+      trajectoryDirection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
